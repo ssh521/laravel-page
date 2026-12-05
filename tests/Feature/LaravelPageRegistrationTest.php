@@ -2,8 +2,8 @@
 
 namespace Ssh521\LaravelPage\Tests\Feature;
 
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Route;
 use Ssh521\LaravelPage\Tests\TestCase;
 
 class LaravelPageRegistrationTest extends TestCase
@@ -27,6 +27,7 @@ class LaravelPageRegistrationTest extends TestCase
     {
         $index = File::get(dirname(__DIR__, 2).'/resources/views/admin/pages/index.blade.php');
 
+        $this->assertStringContainsString('<x-laravel-admin::admin.page-section', $index);
         $this->assertStringContainsString('x-data="{ filtersOpen: false }"', $index);
         $this->assertStringContainsString('x-laravel-admin::admin.filter-bar', $index);
         $this->assertStringContainsString(':mobile-toggle="false"', $index);
